@@ -18,6 +18,7 @@ Bug Fixes
 ---------
 
 (`#620 <https://github.com/zscaler/zscaler-sdk-python/pull/620>`_) - Fixed `response.next()` returning raw dicts instead of model objects after the first page on list functions across ZIA, ZPA, ZCC, ZCell, ZTB and ZIdentity (e.g. `zia.locations.list_locations`). Reported in (`#619 <https://github.com/zscaler/zscaler-sdk-python/pull/619>`_).
+  - **Behavior change:** code that read later pages as dicts with camelCase keys (e.g. `item["upBandwidth"]` or `item.get("upBandwidth")`) should use snake_case attributes (`item.up_bandwidth`) or `item.as_dict()`. For the ZCC admin user, admin role, fail-open policy, forwarding profile and web app service list functions, `response.get_results()` now also returns model objects.
 
 (`#620 <https://github.com/zscaler/zscaler-sdk-python/pull/620>`_) - Fixed ZIA `audit_logs.create()` and `audit_logs.cancel()` sending requests to a malformed URL. Both built the endpoint from an f-string that ended with a stray double quote (`/auditlogEntryReport"`), and `format_url()` only joins and strips lines, so the quote was carried into the path. `requests` percent-encodes it, so `POST` and `DELETE` were sent to `/zia/api/v1/auditlogEntryReport%22` and answered by the gateway with a `404`. `audit_logs.get_status()` and `audit_logs.get_report()` were not affected.
 
