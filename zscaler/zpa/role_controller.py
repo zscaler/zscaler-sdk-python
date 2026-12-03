@@ -79,7 +79,7 @@ class RoleControllerAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, RoleController)
         if error:
             return (None, response, error)
 

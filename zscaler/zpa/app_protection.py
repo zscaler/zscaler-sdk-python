@@ -92,7 +92,7 @@ class InspectionControllerAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, AppProtectionProfile)
         if error:
             return (None, response, error)
 
@@ -556,7 +556,7 @@ class InspectionControllerAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, CustomControls)
         if error:
             return (None, response, error)
 

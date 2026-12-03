@@ -21,7 +21,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: 3.9
+          python-version: "3.10"
 
       - name: Install Poetry
         uses: Gr1N/setup-poetry@v9
@@ -36,9 +36,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ steps.poetry-cache.outputs.dir }}
-          key: ${{ runner.os }}-poetry-3.9-${{ hashFiles('**/poetry.lock') }}
+          key: ${{ runner.os }}-poetry-3.10-${{ hashFiles('**/poetry.lock') }}
           restore-keys: |
-            ${{ runner.os }}-poetry-3.9-
+            ${{ runner.os }}-poetry-3.10-
 
       - name: Install dependencies
         run: poetry install
@@ -63,7 +63,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: 3.9
+          python-version: "3.10"
 
       - name: Install Poetry
         uses: Gr1N/setup-poetry@v9
@@ -78,9 +78,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ steps.poetry-cache.outputs.dir }}
-          key: ${{ runner.os }}-poetry-3.9-${{ hashFiles('**/poetry.lock') }}
+          key: ${{ runner.os }}-poetry-3.10-${{ hashFiles('**/poetry.lock') }}
           restore-keys: |
-            ${{ runner.os }}-poetry-3.9-
+            ${{ runner.os }}-poetry-3.10-
 
       - name: Install dependencies
         run: poetry install

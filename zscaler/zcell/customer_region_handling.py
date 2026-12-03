@@ -71,7 +71,7 @@ class CustomerRegionHandlingAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, CustomerRegionHandling)
         if error:
             return (None, response, error)
         try:
@@ -168,7 +168,7 @@ class CustomerRegionHandlingAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, ExtendedRegionStatus)
         if error:
             return (None, response, error)
         try:

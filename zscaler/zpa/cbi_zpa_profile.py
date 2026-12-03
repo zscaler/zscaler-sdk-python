@@ -73,7 +73,7 @@ class CBIZPAProfileAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, ZPACBIProfile)
         if error:
             return (None, response, error)
 
@@ -123,7 +123,7 @@ class CBIZPAProfileAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, ZPACBIProfile)
         if error:
             return (None, response, error)
 

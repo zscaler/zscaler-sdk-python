@@ -77,7 +77,7 @@ class TagHandlingAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, TagHandling)
         if error:
             return (None, response, error)
         try:

@@ -94,7 +94,7 @@ class TemplateRouterAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, TemplateRouter)
 
         if error:
             return (None, response, error)
@@ -341,7 +341,7 @@ class TemplateRouterAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, Common)
 
         if error:
             return (None, response, error)
@@ -396,7 +396,7 @@ class TemplateRouterAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, Common)
 
         if error:
             return (None, response, error)

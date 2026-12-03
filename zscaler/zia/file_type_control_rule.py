@@ -66,7 +66,7 @@ class FileTypeControlRuleAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, FileTypeControlRules)
 
         if error:
             return (None, response, error)
@@ -399,7 +399,7 @@ class FileTypeControlRuleAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, FileTypeControlRules)
 
         if error:
             return (None, response, error)

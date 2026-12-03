@@ -86,7 +86,7 @@ class TrafficForwardingGRETunnelAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, TrafficGRETunnel)
 
         if error:
             return (None, response, error)
@@ -513,7 +513,7 @@ class TrafficForwardingGRETunnelAPI(APIClient):
         if error:
             return (False, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, TrafficGRERecommendedVIP)
 
         if error:
             return (False, response, error)
@@ -616,7 +616,7 @@ class TrafficForwardingGRETunnelAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, GroupByDatacenter)
 
         if error:
             return (None, response, error)
@@ -685,7 +685,7 @@ class TrafficForwardingGRETunnelAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, TrafficVips)
 
         if error:
             return (None, response, error)

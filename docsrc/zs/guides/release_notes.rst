@@ -6,6 +6,28 @@ Release Notes
 Zscaler Python SDK Changelog
 ----------------------------
 
+1.11.6 (December 3 2026)
+---------------------------
+
+Notes
+-------
+
+- Python Versions: **v3.9, v3.10, v3.11, v3.12**
+
+Bug Fixes
+---------
+
+(`#620 <https://github.com/zscaler/zscaler-sdk-python/pull/620>`_) - Fixed `response.next()` returning raw dicts instead of model objects after the first page on list functions across ZIA, ZPA, ZCC, ZCell, ZTB and ZIdentity (e.g. `zia.locations.list_locations`). Reported in (`#619 <https://github.com/zscaler/zscaler-sdk-python/pull/619>`_).
+  - **Behavior change:** code that read later pages as dicts with camelCase keys (e.g. `item["upBandwidth"]` or `item.get("upBandwidth")`) should use snake_case attributes (`item.up_bandwidth`) or `item.as_dict()`. For the ZCC admin user, admin role, fail-open policy, forwarding profile and web app service list functions, `response.get_results()` now also returns model objects.
+
+(`#620 <https://github.com/zscaler/zscaler-sdk-python/pull/620>`_) - Fixed ZIA `audit_logs.create()` and `audit_logs.cancel()` sending requests to a malformed URL. Both built the endpoint from an f-string that ended with a stray double quote (`/auditlogEntryReport"`), and `format_url()` only joins and strips lines, so the quote was carried into the path. `requests` percent-encodes it, so `POST` and `DELETE` were sent to `/zia/api/v1/auditlogEntryReport%22` and answered by the gateway with a `404`. `audit_logs.get_status()` and `audit_logs.get_report()` were not affected.
+
+(`#620 <https://github.com/zscaler/zscaler-sdk-python/pull/620>`_) - Fixed every ZIA `audit_logs` method returning a bare value instead of the `(result, response, error)` tuple declared by its `APIResult` annotation. All four methods returned a bare `None` on failure, so a failing call could not be told apart from a successful empty one and unpacking it raised `TypeError: cannot unpack non-sequence NoneType object`. That is what hid the malformed URL above: the `404` was discarded and the caller saw only `None`. The methods now return `(None, None, error)` when the request cannot be built, `(None, response, error)` when the API returns an error, and `(result, response, None)` on success, matching every other ZIA resource.
+
+(`#620 <https://github.com/zscaler/zscaler-sdk-python/pull/620>`_) - Fixed ZIA `audit_logs.cancel()` raising `AttributeError: 'ZscalerAPIResponse' object has no attribute 'status_code'` on success. The response object exposes `get_status()` and has no `status_code` attribute, so cancelling a report failed even once its URL was corrected. `cancel()` now returns the response in the tuple, and the status code is available through `response.get_status()`.
+
+(`#620 <https://github.com/zscaler/zscaler-sdk-python/pull/620>`_) - ZIA `audit_logs.create()` now returns the response body rather than only the status code, so the `statusId` the API returns for a started export (`{"status":"EXECUTING","statusId":"..."}`) reaches the caller.
+
 1.11.5 (November 10 2026)
 ---------------------------
 Notes

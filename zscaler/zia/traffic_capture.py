@@ -89,7 +89,7 @@ class TrafficCaptureAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, TrafficCapture)
         if error:
             return (None, response, error)
         try:
@@ -564,7 +564,7 @@ class TrafficCaptureAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, TrafficCaptureRuleLabels)
         if error:
             return (None, response, error)
         try:

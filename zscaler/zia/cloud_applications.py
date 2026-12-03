@@ -103,7 +103,7 @@ class CloudApplicationsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, CloudApplicationPolicy)
         if error:
             return (None, response, error)
 
@@ -184,7 +184,7 @@ class CloudApplicationsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, CloudApplicationPolicy)
         if error:
             return (None, response, error)
 

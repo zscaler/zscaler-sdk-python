@@ -104,7 +104,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, IPDestinationGroups)
 
         if error:
             return (None, response, error)
@@ -186,7 +186,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, IPDestinationGroups)
 
         if error:
             return (None, response, error)
@@ -272,7 +272,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, IPDestinationGroups)
 
         if error:
             return (None, response, error)
@@ -359,7 +359,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, IPDestinationGroups)
 
         if error:
             return (None, response, error)
@@ -683,7 +683,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, IPSourceGroup)
 
         if error:
             return (None, response, error)
@@ -751,7 +751,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, IPSourceGroup)
 
         if error:
             return (None, response, error)
@@ -820,7 +820,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, IPSourceGroup)
         if error:
             return (None, response, error)
 
@@ -894,7 +894,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, IPSourceGroup)
         if error:
             return (None, response, error)
 
@@ -1154,7 +1154,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, NetworkApplicationGroups)
 
         if error:
             return (None, response, error)
@@ -1418,7 +1418,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, NetworkApplications)
 
         if error:
             return (None, response, error)
@@ -1525,7 +1525,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, NetworkServiceGroups)
 
         if error:
             return (None, response, error)
@@ -1595,7 +1595,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, NetworkServiceGroups)
         if error:
             return (None, response, error)
 
@@ -1863,7 +1863,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, NetworkServices)
 
         if error:
             return (None, response, error)
@@ -1936,7 +1936,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, NetworkServicesLite)
         if error:
             return (None, response, error)
 
@@ -2220,7 +2220,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, TimeWindows)
 
         if error:
             return (None, response, error)
@@ -2267,7 +2267,7 @@ class FirewallResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, TimeWindows)
 
         if error:
             return (None, response, error)

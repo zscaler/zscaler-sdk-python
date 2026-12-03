@@ -97,7 +97,7 @@ class AlarmsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, Alarms)
 
         if error:
             return (None, response, error)

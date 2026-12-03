@@ -79,14 +79,12 @@ class AdminUserAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, AdminUser)
         if error:
             return (None, response, error)
 
         try:
-            result = []
-            for item in response.get_results():
-                result.append(AdminUser(self.form_response_body(item)))
+            result = response.get_results()
         except Exception as error:
             return (None, response, error)
         return (result, response, None)
@@ -181,14 +179,12 @@ class AdminUserAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, AdminRoles)
         if error:
             return (None, response, error)
 
         try:
-            result = []
-            for item in response.get_results():
-                result.append(AdminRoles(self.form_response_body(item)))
+            result = response.get_results()
         except Exception as error:
             return (None, response, error)
         return (result, response, None)

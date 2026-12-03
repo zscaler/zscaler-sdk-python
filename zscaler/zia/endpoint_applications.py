@@ -92,7 +92,7 @@ class EndpointApplicationsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, EndpointApplicationsCustomApps)
 
         if error:
             return (None, response, error)
@@ -163,7 +163,7 @@ class EndpointApplicationsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, EndpointApplicationsCustomAppsLite)
 
         if error:
             return (None, response, error)

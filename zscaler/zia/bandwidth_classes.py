@@ -83,7 +83,7 @@ class BandwidthClassesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, BandwidthClasses)
         if error:
             return (None, response, error)
 

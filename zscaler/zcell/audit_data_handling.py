@@ -103,7 +103,7 @@ class AuditDataHandlingAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, AuditDataHandling)
         if error:
             return (None, response, error)
         try:
@@ -146,7 +146,7 @@ class AuditDataHandlingAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, AuditMetadata)
         if error:
             return (None, response, error)
         try:

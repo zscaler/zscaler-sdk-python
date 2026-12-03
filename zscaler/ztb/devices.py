@@ -87,7 +87,7 @@ class DevicesAPI(APIClient):
         request, error = self._request_executor.create_request(http_method, api_url, body, headers, params=query_params)
         if error:
             return (None, None, error)
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, ActiveDevice)
         if error:
             return (None, response, error)
         try:
@@ -251,7 +251,7 @@ class DevicesAPI(APIClient):
         request, error = self._request_executor.create_request(http_method, api_url, body, headers, params=query_params)
         if error:
             return (None, None, error)
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, OperatingSystemRow)
         if error:
             return (None, response, error)
         try:
@@ -411,7 +411,7 @@ class DevicesAPI(APIClient):
         request, error = self._request_executor.create_request(http_method, api_url, body, headers, params=query_params)
         if error:
             return (None, None, error)
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, GroupByRow)
         if error:
             return (None, response, error)
         try:
