@@ -104,7 +104,7 @@ class TrafficVPNCredentialAPI(APIClient):
             return (None, None, error)
 
         # Execute the request
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, TrafficVPNCredentials)
 
         if error:
             return (None, response, error)

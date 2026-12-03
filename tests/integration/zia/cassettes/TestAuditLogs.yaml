@@ -88,7 +88,7 @@ interactions:
       User-Agent:
       - zscaler-sdk-python/1.9.17 python/3.11.8 Darwin/25.2.0
     method: POST
-    uri: https://easm.test.zscaler.com/zia/api/v1/auditlogEntryReport%22
+    uri: https://easm.test.zscaler.com/zia/api/v1/auditlogEntryReport
   response:
     body:
       string: ''
@@ -316,7 +316,7 @@ interactions:
       User-Agent:
       - zscaler-sdk-python/1.9.17 python/3.11.8 Darwin/25.2.0
     method: DELETE
-    uri: https://easm.test.zscaler.com/zia/api/v1/auditlogEntryReport%22
+    uri: https://easm.test.zscaler.com/zia/api/v1/auditlogEntryReport
   response:
     body:
       string: ''

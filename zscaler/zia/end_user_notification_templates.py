@@ -84,7 +84,7 @@ class EndUserNotificationTemplatesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, EunTemplateProduct)
 
         if error:
             return (None, response, error)
@@ -193,7 +193,7 @@ class EndUserNotificationTemplatesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, EunUserConfirmationProduct)
 
         if error:
             return (None, response, error)
@@ -252,7 +252,7 @@ class EndUserNotificationTemplatesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, EunUserConfirmationProduct)
 
         if error:
             return (None, response, error)

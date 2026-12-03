@@ -56,7 +56,7 @@ class SecurityUebaAlertsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, AlertDefinition)
         if error:
             return (None, response, error)
         try:
@@ -218,7 +218,7 @@ class SecurityUebaAlertsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, AlertRuleConfigurationWebhook)
         if error:
             return (None, response, error)
         try:
@@ -256,7 +256,7 @@ class SecurityUebaAlertsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, AlertRuleConfigurationWebhook)
         if error:
             return (None, response, error)
         try:
@@ -292,7 +292,7 @@ class SecurityUebaAlertsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, AlertRuleConfigurationWebhook)
         if error:
             return (None, response, error)
         try:
@@ -328,7 +328,7 @@ class SecurityUebaAlertsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, AlertRuleConfigurationWebhook)
         if error:
             return (None, response, error)
         try:

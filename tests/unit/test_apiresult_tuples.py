@@ -2,10 +2,11 @@
 Testing that ZIA and ZPA methods return the (result, response, error) APIResult tuple on every path
 """
 
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import pytest
 
+from zscaler.zia.audit_logs import AuditLogsAPI
 from zscaler.zia.locations import LocationsAPI
 from zscaler.zia.outbound_email_dlp_rules import OutboundEmailDLPRulesAPI
 from zscaler.zia.policy_export import PolicyExportAPI
@@ -22,6 +23,13 @@ from zscaler.zpa.user_portal_link import UserPortalLinkAPI
 ZPA_CONFIG = {"client": {"customerId": "1234567890"}}
 
 
+@pytest.fixture(autouse=True)
+def _no_audit_log_sleep():
+    """ZIA audit_logs.create() sleeps for 2s after a successful POST."""
+    with patch("zscaler.zia.audit_logs.time.sleep"):
+        yield
+
+
 def _executor(create_error=None, execute_error=None, body=None, content=b""):
     executor = Mock()
     executor.create_request.return_value = (None if create_error else {}, create_error)
@@ -35,6 +43,10 @@ def _executor(create_error=None, execute_error=None, body=None, content=b""):
 # (api factory, method, args, expected success result)
 METHODS = [
     (LocationsAPI, "bulk_delete_locations", ([1, 2],), None),
+    (AuditLogsAPI, "get_status", (), None),
+    (AuditLogsAPI, "create", ("1627221600000", "1627271676622"), None),
+    (AuditLogsAPI, "cancel", (), None),
+    (AuditLogsAPI, "get_report", (), None),
     (TrafficVPNCredentialAPI, "bulk_delete_vpn_credentials", ([1, 2],), None),
     (OutboundEmailDLPRulesAPI, "get_actions", (), b"csv-bytes"),
     (PolicyExportAPI, "policy_export", (["URL_FILTERING"],), b"csv-bytes"),
@@ -46,7 +58,7 @@ METHODS = [
     (lambda ex: UserPortalControllerAPI(ex, ZPA_CONFIG), "delete_user_portal", ("1",), None),
     (lambda ex: UserPortalLinkAPI(ex, ZPA_CONFIG), "delete_portal_link", ("1",), None),
 ]
-IDS = [method for _, method, _, _ in METHODS]
+IDS = [f"{getattr(factory, '__name__', 'lambda')}-{method}" for factory, method, _, _ in METHODS]
 
 
 @pytest.mark.parametrize("factory, method, args, expected", METHODS, ids=IDS)

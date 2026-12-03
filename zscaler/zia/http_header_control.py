@@ -56,7 +56,7 @@ class HttpHeaderControlAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, HttpHeaderActionProfile)
         if error:
             return (None, response, error)
         try:
@@ -201,7 +201,7 @@ class HttpHeaderControlAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, HttpHeaderProfile)
         if error:
             return (None, response, error)
         try:

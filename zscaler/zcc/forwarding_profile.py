@@ -78,14 +78,12 @@ class ForwardingProfileAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, ForwardingProfile)
         if error:
             return (None, response, error)
 
         try:
-            result = []
-            for item in response.get_results():
-                result.append(ForwardingProfile(self.form_response_body(item)))
+            result = response.get_results()
         except Exception as error:
             return (None, response, error)
         return (result, response, None)

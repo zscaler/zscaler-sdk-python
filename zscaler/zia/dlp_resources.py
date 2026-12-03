@@ -89,7 +89,7 @@ class DLPResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, DLPICAPServer)
         if error:
             return (None, response, error)
 
@@ -162,7 +162,7 @@ class DLPResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, DLPICAPServer)
         if error:
             return (None, response, error)
 
@@ -276,7 +276,7 @@ class DLPResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, DLPICAPServer)
         if error:
             return (None, response, error)
 
@@ -348,7 +348,7 @@ class DLPResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, DLPICAPServer)
         if error:
             return (None, response, error)
 
@@ -446,7 +446,7 @@ class DLPResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, DLPIDMProfile)
 
         if error:
             return (None, response, error)
@@ -538,7 +538,7 @@ class DLPResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, DLPEDMSchema)
 
         if error:
             return (None, response, error)
@@ -601,7 +601,7 @@ class DLPResourcesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, DLPEDMSchema)
 
         if error:
             return (None, response, error)

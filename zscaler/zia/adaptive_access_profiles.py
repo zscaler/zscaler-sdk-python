@@ -56,7 +56,7 @@ class AdaptiveAccessProfilesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, AdaptiveAccessProfile)
         if error:
             return (None, response, error)
         try:
@@ -92,7 +92,7 @@ class AdaptiveAccessProfilesAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, AdaptiveAccessProfile)
         if error:
             return (None, response, error)
         try:

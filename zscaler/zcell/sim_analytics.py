@@ -68,7 +68,7 @@ class SimAnalyticsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, SimAnalytics)
         if error:
             return (None, response, error)
         try:
@@ -114,7 +114,7 @@ class SimAnalyticsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, SimSummary)
         if error:
             return (None, response, error)
         try:
@@ -180,7 +180,7 @@ class SimAnalyticsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, SimCountryUsage)
         if error:
             return (None, response, error)
         try:
@@ -243,7 +243,7 @@ class SimAnalyticsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, SimDayUsage)
         if error:
             return (None, response, error)
         try:
@@ -299,7 +299,7 @@ class SimAnalyticsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, SimUsage)
         if error:
             return (None, response, error)
         try:

@@ -67,7 +67,7 @@ class PartnerIntegrationsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, IntegrationPartner)
         if error:
             return (None, response, error)
         try:
@@ -161,7 +161,7 @@ class PartnerIntegrationsAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, CrowdStrikeEndpoint)
         if error:
             return (None, response, error)
         try:

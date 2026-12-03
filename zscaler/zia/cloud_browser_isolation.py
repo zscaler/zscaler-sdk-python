@@ -72,7 +72,7 @@ class CBIProfileAPI(APIClient):
         if error:
             return (None, None, error)
 
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, CBIProfile)
         if error:
             return (None, response, error)
 

@@ -38,10 +38,10 @@ class AuditLogsAPI(APIClient):
         Get the status of a request for an audit log report.
 
         Returns:
-            :obj:`tuple`: Audit log report request status.
+            tuple: A tuple containing (audit log report request status, Response, error)
 
         Examples:
-            >>> print(zia.audit_logs.status())
+            >>> status, response, error = zia.audit_logs.get_status()
 
         """
         http_method = "get".upper()
@@ -52,13 +52,13 @@ class AuditLogsAPI(APIClient):
 
         request, error = self._request_executor.create_request(http_method, api_url, {}, {}, {})
         if error:
-            return None
+            return (None, None, error)
 
         response, error = self._request_executor.execute(request)
         if error:
-            return None
+            return (None, response, error)
 
-        return response.get_body()
+        return (response.get_body(), response, None)
 
     def create(self, start_time: str, end_time: str) -> APIResult[dict]:
         """
@@ -69,16 +69,17 @@ class AuditLogsAPI(APIClient):
             end_time (str): The timestamp, in epoch, of the admin's last logout.
 
         Returns:
-            :obj:`int`: The status code for the operation.
+            tuple: A tuple containing (report request body, Response, error)
 
         Examples:
-            >>> zia.audit_logs.create(start_time='1627221600000', end_time='1627271676622')
+            >>> report, response, error = zia.audit_logs.create(
+            ...     start_time='1627221600000', end_time='1627271676622')
 
         """
         http_method = "post".upper()
         api_url = format_url(f"""
             {self._zia_base_endpoint}
-            /auditlogEntryReport"
+            /auditlogEntryReport
             """)
 
         payload = {
@@ -88,53 +89,56 @@ class AuditLogsAPI(APIClient):
 
         request, error = self._request_executor.create_request(http_method, api_url, payload, {}, {})
         if error:
-            return None
+            return (None, None, error)
 
         response, error = self._request_executor.execute(request, None)
         if error:
-            return None
+            return (None, response, error)
+
         time.sleep(2)
-        return response.get_status()
+        return (response.get_body(), response, None)
 
     def cancel(self) -> APIResult[dict]:
         """
         Cancels the request to create an audit log report.
 
         Returns:
-            :obj:`int`: The operation response code.
+            tuple: A tuple containing (None, Response, error)
 
         Examples:
-            >>> zia.audit_logs.cancel()
+            >>> _, response, error = zia.audit_logs.cancel()
 
         """
         http_method = "delete".upper()
         api_url = format_url(f"""
             {self._zia_base_endpoint}
-            /auditlogEntryReport"
+            /auditlogEntryReport
             """)
 
         request, error = self._request_executor.create_request(http_method, api_url, {}, {}, {})
         if error:
-            return None
+            return (None, None, error)
 
         response, error = self._request_executor.execute(request, None)
         if error:
-            return None
+            return (None, response, error)
 
-        return response.status_code
+        return (None, response, None)
 
     def get_report(self) -> APIResult[dict]:
         """
         Returns the most recently created audit log report.
 
         Returns:
-            :obj:`str`: String representation of CSV file.
+            tuple: A tuple containing (string representation of CSV file, Response, error)
 
         Examples:
             Write report to CSV file:
 
-            >>> with open("audit_log.csv", "w+") as fh:
-            ...    fh.write(zia.audit_logs.get_report())
+            >>> report, response, error = zia.audit_logs.get_report()
+            >>> if not error:
+            ...     with open("audit_log.csv", "w+") as fh:
+            ...         fh.write(report)
 
         """
         http_method = "get".upper()
@@ -145,10 +149,10 @@ class AuditLogsAPI(APIClient):
 
         request, error = self._request_executor.create_request(http_method, api_url, {}, {}, {})
         if error:
-            return None
+            return (None, None, error)
 
         response, error = self._request_executor.execute(request, None)
         if error:
-            return None
+            return (None, response, error)
 
-        return response.get_body()
+        return (response.get_body(), response, None)

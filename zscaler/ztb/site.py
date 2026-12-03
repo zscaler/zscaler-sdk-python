@@ -87,7 +87,7 @@ class SiteAPI(APIClient):
         request, error = self._request_executor.create_request(http_method, api_url, body, headers, params=query_params)
         if error:
             return (None, None, error)
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, Site)
         if error:
             return (None, response, error)
         try:
@@ -292,7 +292,7 @@ class SiteAPI(APIClient):
         request, error = self._request_executor.create_request(http_method, api_url, {}, {}, params=query_params)
         if error:
             return (None, None, error)
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, AppSegment)
         if error:
             return (None, response, error)
         try:
@@ -418,7 +418,7 @@ class SiteAPI(APIClient):
         request, error = self._request_executor.create_request(http_method, api_url, {}, {}, params=query_params)
         if error:
             return (None, None, error)
-        response, error = self._request_executor.execute(request)
+        response, error = self._request_executor.execute(request, SiteNameItem)
         if error:
             return (None, response, error)
         try:
